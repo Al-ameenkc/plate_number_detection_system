@@ -1,0 +1,17 @@
+Test images vs registry
+=======================
+
+1. Run supabase/seed_plate_images.sql in the Supabase SQL Editor (after migrations).
+
+2. Filenames: rename your 10 images to match manifest.json (plate-01.jpg … plate-10.jpg),
+   or keep your names — filenames are only for your reference; matching uses the TEXT ON THE PLATE.
+
+3. Each photo should show the plate text listed for that slot in manifest.json (e.g. plate-01 → LND-492-KJ).
+   If your stock photo shows different characters, either:
+   - add/edit the row in Supabase or the Registry page to match what the AI reads, OR
+   - swap images so the picture matches the seeded plate.
+
+4. In the app: Detect → upload one image → extracted normalized plate must equal the seeded plate_normalized
+   (e.g. LND492KJ). Then owner/vehicle details appear.
+
+5. If you get "not_found", check History for the normalized value the model returned, then add or fix that row in the registry.
